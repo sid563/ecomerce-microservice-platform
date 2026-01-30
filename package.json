@@ -1,0 +1,24 @@
+{
+    "name": "microservices-ecommerce",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Microservices-based e-commerce platform",
+    "scripts": {
+        "dev:api": "pnpm --filter api_service dev",
+        "dev:ui": "pnpm --filter user_ui dev",
+        "dev": "concurrently \"pnpm dev:api\" \"pnpm dev:ui\"",
+        "build:api": "pnpm --filter api_service build",
+        "build:ui": "pnpm --filter user_ui build",
+        "build": "pnpm build:api && pnpm build:ui",
+        "lint": "pnpm --recursive lint",
+        "test": "pnpm --recursive test"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2",
+        "typescript": "^5.3.3"
+    },
+    "engines": {
+        "node": ">=20.0.0",
+        "pnpm": ">=8.0.0"
+    }
+}
