@@ -11,6 +11,7 @@ class Config {
     public rateLimit: { windowMs: number; maxRequests: number };
     public redis: { host: string; port: number };
     public etcd: { hosts: string[] };
+    public kafka?: { brokers: string[] };
 
     private static instance: Config;
 
@@ -39,6 +40,9 @@ class Config {
         };
         this.etcd = {
             hosts: process.env.ETCD_HOSTS?.split(',') || ['localhost:2379'],
+        };
+        this.kafka = {
+            brokers: process.env.KAFKA_BROKERS?.split(',') || ['localhost:9092'],
         };
     }
 

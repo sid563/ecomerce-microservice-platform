@@ -22,10 +22,10 @@ class EtcdService {
         try {
             console.log('🔄 Loading configuration from Etcd...');
             // Fetch single config object
-            const configString = await this.client.get('api_service/config').string();
+            const configString = await this.client.get('ecom-api-service/').string();
 
             if (!configString) {
-                console.log('⚠️ No config found in Etcd for key "api_service/config"');
+                console.log('⚠️ No config found in Etcd for key "ecom-api-service/"');
                 return;
             }
 

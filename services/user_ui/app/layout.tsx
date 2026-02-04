@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { NotificationTester } from "@/components/NotificationTester";
 
 export const metadata: Metadata = {
     title: "E-Commerce Platform",
@@ -15,6 +16,7 @@ export default function RootLayout({
         <html lang="en">
             <body className="antialiased">
                 {children}
+                <NotificationTester />
             </body>
         </html>
     );

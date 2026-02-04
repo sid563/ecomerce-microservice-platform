@@ -3,6 +3,7 @@ import { User } from '../models/User.model';
 import { signupSchema, loginSchema } from '../validators/auth.validator';
 import { generateAccessToken, generateRefreshToken } from '../utils/jwt.util';
 import { ZodError } from 'zod';
+import { notificationProducerService } from '../services/notification-producer.service';
 
 export const signup = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -52,6 +53,12 @@ export const signup = async (req: Request, res: Response, next: NextFunction) =>
             },
             message: 'User registered successfully',
         });
+
+        // Send welcome notification (async, don't wait)
+        notificationProducerService.sendWelcomeNotification(
+            user._id.toString(),
+            user.email
+        );
     } catch (error) {
         if (error instanceof ZodError) {
             res.status(400).json({
@@ -130,6 +137,12 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
             },
             message: 'Login successful',
         });
+
+        // Send login notification (async, don't wait)
+        notificationProducerService.sendLoginNotification(
+            user._id.toString(),
+            user.email
+        );
     } catch (error) {
         if (error instanceof ZodError) {
             res.status(400).json({

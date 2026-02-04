@@ -6,7 +6,8 @@
     "scripts": {
         "dev:api": "pnpm --filter api_service dev",
         "dev:ui": "pnpm --filter user_ui dev",
-        "dev": "concurrently \"pnpm dev:api\" \"pnpm dev:ui\"",
+        "dev:alert": "pnpm --filter alert_service dev",
+        "dev": "concurrently \"pnpm dev:api\" \"pnpm dev:ui\" \"pnpm dev:alert\"",
         "build:api": "pnpm --filter api_service build",
         "build:ui": "pnpm --filter user_ui build",
         "build": "pnpm build:api && pnpm build:ui",

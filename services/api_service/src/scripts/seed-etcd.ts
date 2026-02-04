@@ -42,8 +42,8 @@ const configObject = {
         console.log('🌱 Seeding Etcd with configurations...');
 
         // Store as single JSON
-        await client.put('api_service/config').value(JSON.stringify(configObject));
-        console.log('✅ Set api_service/config');
+        await client.put('ecom-api-service/').value(JSON.stringify(configObject));
+        console.log('✅ Set ecom-api-service/');
 
         console.log('✨ Etcd seeding complete!');
         process.exit(0);
